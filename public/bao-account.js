@@ -46,6 +46,7 @@
           <button class="btn primary full" id="baoAuthSubmit" type="submit">Kirish</button>
         </form>
         <div class="bao-auth-note" id="baoAuthNote" aria-live="polite"></div>
+        <button class="bao-link" id="baoResendEmail" type="button" hidden>Tasdiqlash xatini qayta yuborish</button>
         <button class="bao-link" id="baoAuthToggle" type="button">Akkauntingiz yo‘qmi? Ro‘yxatdan o‘ting</button>
       </div>`;
     main.appendChild(authScreen);
@@ -82,6 +83,7 @@
         ? "Akkauntingiz bormi? Kirish"
         : "Akkauntingiz yo‘qmi? Ro‘yxatdan o‘ting";
       document.querySelector("#baoAuthNote").textContent = "";
+      document.querySelector("#baoResendEmail").hidden = true;
       show("baoAuthScreen");
     }
     async function refreshUser() {
@@ -108,6 +110,18 @@
         list.innerHTML = '<div class="error">' + escapeHtml(error.message) + '</div>';
       }
     }
+    function friendlyAuthError(error) {
+      const message = error?.message || "";
+      if (/email_not_confirmed/i.test(message) || /email not confirmed/i.test(message))
+        return "Emailingiz hali tasdiqlanmagan. Xatdagi havolani bosing yoki tasdiqlash xatini qayta yuboring.";
+      if (/over_email_send_rate_limit|email rate limit|429/i.test(message))
+        return "Email yuborish vaqtinchalik cheklangan. Iltimos, biroz kutib, keyin xatni faqat bir marta qayta yuboring.";
+      if (/redirect_to|redirect url|not allowed/i.test(message))
+        return "Email havolasi manzili ruxsat etilmagan. Sayt manzilini Supabase Auth URL Configuration bo‘limiga qo‘shish kerak.";
+      if (/already registered|already been registered/i.test(message))
+        return "Bu email bilan akkaunt mavjud. Kirish bo‘limidan foydalaning yoki tasdiqlash xatini qayta yuboring.";
+      return message || "Xatolik yuz berdi. Qayta urinib ko‘ring.";
+    }
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
     }
@@ -116,6 +130,20 @@
     document.querySelector("#baoAuthBack").onclick = () => show("home");
     document.querySelector("#baoDashBack").onclick = () => show("home");
     document.querySelector("#baoAuthToggle").onclick = () => showAuth(authMode === "signup" ? "signin" : "signup");
+    document.querySelector("#baoResendEmail").onclick = async () => {
+      const email = document.querySelector("#baoEmail").value.trim();
+      const note = document.querySelector("#baoAuthNote");
+      const button = document.querySelector("#baoResendEmail");
+      if (!email) { note.textContent = "Avval email manzilingizni kiriting."; return; }
+      button.disabled = true;
+      note.textContent = "Tasdiqlash xati yuborilmoqda…";
+      try {
+        await BAOAuth.resendConfirmation(email);
+        note.textContent = "Tasdiqlash xati qayta yuborildi. Emailingizning Inbox va Spam papkalarini tekshiring.";
+      } catch (error) {
+        note.textContent = friendlyAuthError(error);
+      } finally { button.disabled = false; }
+    };
     document.querySelector("#baoNewQuiz").onclick = () => {
       role = "host";
       questions = [{ text:"", options:["","","",""], correct:0, time:20, points:1000 }];
@@ -144,7 +172,8 @@
           if (displayName.length < 2) throw new Error("Ismingizni kiriting.");
           const result = await BAOAuth.signUp(email, password, displayName);
           if (!result.access_token) {
-            note.textContent = "Ro‘yxatdan o‘tish yakunlandi. Email manzilingizga yuborilgan tasdiqlash havolasini bosing, so‘ng akkauntga kiring.";
+            note.textContent = "Akkaunt yaratildi. Emailingizga yuborilgan tasdiqlash havolasini bosing. Inbox va Spam papkalarini tekshiring.";
+            document.querySelector("#baoResendEmail").hidden = false;
             return;
           }
           currentUser = await BAOAuth.currentUser();
@@ -163,7 +192,8 @@
           show("hostSetup");
         } else showDashboard();
       } catch (error) {
-        note.textContent = error.message || "Xatolik yuz berdi.";
+        note.textContent = friendlyAuthError(error);
+        if (/email_not_confirmed|email not confirmed/i.test(error?.message || "")) document.querySelector("#baoResendEmail").hidden = false;
       } finally {
         submit.disabled = false;
       }
