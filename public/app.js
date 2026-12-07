@@ -54,7 +54,8 @@ function renderPlayer(s){
 }
 function renderFinal(s){const sorted=[...s.teams].sort((a,b)=>b.score-a.score);$("#finalScores").innerHTML=sorted.map((t,i)=>`<div class="final-row"><span class="rank">${["🥇","🥈","🥉"][i]}</span><b>${esc(t.name)}</b><strong>${t.score.toLocaleString("uz-UZ")}</strong></div>`).join("")}
 function renderState(s){if(role==="host"){renderTeams(s);renderHost(s)}if(role==="player")renderPlayer(s)}
-socket.on("state",s=>{if(roomCode&&s.code===roomCode)renderState(s)});
+socket.on("state",s=>{if(roomCode&&s.code===roomCode&&role==="player")renderState(s)});
+socket.on("hostState",s=>{if(roomCode&&s.code===roomCode&&role==="host")renderState(s)});
 $("#hostNext").onclick=()=>socket.emit("startQuestion",{},res=>{if(res&&!res.ok)toast(res.error)});
 $("#showAnswer").onclick=()=>socket.emit("revealAnswer");
 $("#resetGame").onclick=()=>{if(confirm("O‘yinni boshidan boshlaysizmi?"))socket.emit("resetGame",{},()=>toast("O‘yin qayta boshlandi"))};
