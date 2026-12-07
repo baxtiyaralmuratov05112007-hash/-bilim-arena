@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metod redaktori — BAO</title><link rel="stylesheet" href="/editor.css"></head>
+<body>
+<header class="top"><a class="brand" href="/"><b>BAO</b><span>Bilim Arena Online</span></a><div class="top-actions"><span id="saveState">Saqlanmagan</span><button id="previewBtn" class="btn ghost">Ko‘rib chiqish</button><button id="saveBtn" class="btn">Saqlash</button><button id="menuToggle" class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+<div class="layout">
+<aside class="sidebar"><a class="back" href="/">← Bosh sahifa</a><h2>Metod yaratish</h2><p class="muted">Shablondan boshlang yoki elementlarni o‘zingiz joylashtiring.</p>
+<label class="field">Metod nomi<input id="methodName" value="Yangi metod"></label>
+<h3>Shablonlar</h3><div class="templates">
+<button data-template="quiz"><b>❓ Viktorina</b><small>Savol va javob variantlari</small></button>
+<button data-template="points"><b>🏆 Ballar bellashuvi</b><small>Ball to‘plash va reyting</small></button>
+<button data-template="match"><b>🔗 Moslashtirish</b><small>Juftliklarni topish</small></button>
+<button data-template="random"><b>🎲 Tasodifiy tanlash</b><small>Ism yoki topshiriq tanlash</small></button>
+</div>
+<h3>Element qo‘shish</h3><div class="add-grid">
+<button data-add="heading">T Sarlavha</button><button data-add="text">¶ Matn</button><button data-add="question">❓ Savol</button><button data-add="options">☷ Javoblar</button><button data-add="image">▧ Rasm</button><button data-add="timer">◷ Taymer</button><button data-add="score">★ Ball</button><button data-add="button">▣ Tugma</button>
+</div>
+<div class="side-bottom"><button id="newPage" class="btn ghost wide">＋ Yangi sahifa</button><button id="exportBtn" class="btn ghost wide">JSON eksport</button><label class="btn ghost wide import-label">JSON import<input id="importFile" type="file" accept="application/json"></label></div>
+</aside>
+<main class="work"><div class="pagebar"><div id="pages" class="pages"></div><span class="muted">Elementni tanlang va o‘ng paneldan tahrirlang</span></div>
+<div class="stage-wrap"><div id="canvas" class="canvas" aria-label="Metod sahifasi"><div class="empty-hint">Chap paneldan element qo‘shing yoki shablon tanlang</div></div></div>
+<div class="bottom-hint">Maslahat: elementni sichqoncha yoki barmoq bilan sudrab joyini o‘zgartiring.</div></main>
+<aside class="properties"><h2>Element sozlamalari</h2><div id="inspector" class="muted">Tahrirlash uchun elementni tanlang.</div><hr><h3>Sahifa dizayni</h3><label class="field">Fon rangi<input id="pageBg" type="color" value="#111a2d"></label><label class="field">Sahifa sarlavhasi<input id="pageTitle" placeholder="Sahifa nomi"></label></aside>
+</div>
+<div id="preview" class="preview hidden"><div class="preview-head"><b>Ko‘rib chiqish</b><button id="closePreview" class="btn ghost">Yopish ✕</button></div><div id="previewCanvas" class="preview-canvas"></div></div>
+<div id="toast" class="toast"></div><script src="/editor.js"></script></body></html>
