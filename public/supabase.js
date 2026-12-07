@@ -52,10 +52,12 @@
     return data;
   }
   async function resendConfirmation(email) {
-    return authRequest("/auth/v1/resend", {
-      type: "signup", email,
-      options: { emailRedirectTo: redirectUrl() }
-    });
+    return authRequest("/auth/v1/resend", { type: "signup", email });
+  }
+  async function verifySignupOtp(email, token) {
+    const data = await authRequest("/auth/v1/verify", { type: "signup", email, token });
+    if (data?.access_token) saveSession(data);
+    return data;
   }
   async function signIn(email, password) {
     const data = await authRequest("/auth/v1/token?grant_type=password", { email, password });
@@ -117,5 +119,5 @@
     }
     return quiz;
   }
-  window.BAOAuth = { signUp, signIn, signOut, currentUser, saveProfile, listQuizzes, saveQuiz, resendConfirmation };
+  window.BAOAuth = { signUp, signIn, signOut, currentUser, saveProfile, listQuizzes, saveQuiz, resendConfirmation, verifySignupOtp };
 })();
