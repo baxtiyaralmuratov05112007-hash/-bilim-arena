@@ -7,7 +7,7 @@ puzzle:["Krossvord","So‘z qidirish","Rebus","Shifrlangan savol","Mantiqiy zanj
 random:["Baraban","Tasodifiy ishtirokchi","Tasodifiy savol","Sirli quti","Konvert tanlash","Raqam tanlash","Bonus tanlash"],
 matching:["Savol-javobni moslashtirish","Atama va ta’rif","Rasm va nom","Juftliklarni topish","Ketma-ketlikni tiklash","Xronologiya","Guruhlarga ajratish","Jadvalni to‘ldirish","Venn diagrammasi"],
 competition:["Buzzer Battle","Intellektual duel","Savollar estafetasi","Bir daqiqalik bellashuv","Kapitanlar bellashuvi","Turnir jadvali","Bilimlar marafoni","Ballar auksioni"],
-workshop:["Debat","Case Study","Aqliy hujum","SWOT tahlil","Fishbone tahlil","Klaster","Muammoli vaziyat","Loyiha himoyasi","Ekspert baholash","Tushunchalar xaritasi","Flash kartalar","Ilmiy gipoteza","Prognozlash topshirig‘i","Jamoaviy loyiha","Portfolio baholash","Refleksiya","Nutq va taqdimot"],
+workshop:["Debat","Case Study","Aqliy hujum","SWOT tahlil","Fishbone tahlil","Klaster","Muammoli vaziyat","Loyiha himoyasi","Ekspert baholash","Tushunchalar xaritasi","Flash kartalar","Ilmiy gipoteza","Prognozlash topshirig‘i","Jamoaviy loyiha","Portfolio baholash","Refleksiya","Nutq va taqdimot","Aqliy xarita"],
 media:["Rasm orqali topish","Xiralashgan rasm","Video savol","Audio savol","Grafik tahlili","Xarita bilan ishlash"],
 simulation:["Biznes simulyatsiya","Bozor simulyatsiyasi","Investitsiya strategiyasi","Inqiroz boshqaruvi","Muzokara simulyatsiyasi","Virtual laboratoriya","Sud simulyatsiyasi","Strategik qarorlar","Rolga asoslangan simulyatsiya"]
 };
