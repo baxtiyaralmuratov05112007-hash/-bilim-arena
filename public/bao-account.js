@@ -176,7 +176,7 @@
         const email = document.querySelector("#baoEmail").value.trim();
         if (pendingVerification) {
           const token = document.querySelector("#baoOtpCode").value.trim();
-          if (!/^\\d{6}$/.test(token)) throw new Error("6 xonali kodni to‘liq kiriting.");
+          if (!/^\d{6}$/.test(token)) throw new Error("6 xonali kodni to‘liq kiriting.");
           await BAOAuth.verifySignupOtp(email, token);
           currentUser = await BAOAuth.currentUser();
           if (!currentUser) throw new Error("Kod tasdiqlandi, ammo akkaunt ma’lumotlari olinmadi. Qayta kiring.");
