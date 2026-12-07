@@ -172,3 +172,83 @@ Funksiya faqat quyidagi shartlar bajarilganda tayyor hisoblanadi:
 
 ---
 **Muhim:** bu hujjat reja va qabul mezonlarini belgilaydi; unda sanab o‘tilgan kelajak funksiyalar tayyor deb da’vo qilinmaydi.
+
+
+## 12. Muhim strategik yangilanish: BAO metodlar bilan cheklanmaydi
+
+76 ta metod — BAO uchun yakuniy chegara emas. Bu faqat avvalgi katalogning dastlabki ro‘yxati. Mahsulotning asosiy tamoyili — **kengaytiriladigan ta’lim va interaktiv o‘yin platformasi**. Metodlar soni talab, foydalanuvchi ehtiyoji va sifatli implementatsiya bilan kengayadi. Yangi metod qo‘shish uchun katalogni yoki asosiy arxitekturani qayta yozish talab qilinmasligi kerak.
+
+### 12.1. Ilhom olinadigan platformalarning foydali imkoniyatlari
+
+Quyidagi ro‘yxat rasmiy mahsulot hujjatlari va yordam sahifalaridagi funksiyalarni o‘rganish asosida tuzildi. BAO ularni aynan ko‘chirmaydi; o‘z foydalanuvchilari uchun mos, yagona tajribaga aylantiradi.
+
+- **Kahoot:** PIN orqali jonli o‘yin, individual va jamoaviy rejim, tezkor savol-javob, viktorina, to‘g‘ri/noto‘g‘ri, tartiblash/puzzle, so‘z buluti, so‘rov, ochiq javob, taqdimot, jonli savol-javob, mustaqil topshiriq va hisobotlar.
+- **Wayground (sobiq Quizizz):** ko‘p turdagi savollar, ko‘p javobli tanlov, bo‘sh joyni to‘ldirish, ochiq javob, interaktiv video, matn asosidagi topshiriqlar, chizish, audio/video javob, uy vazifasi, mustaqil mashq, moslashtirilgan topshiriq va batafsil tahlil.
+- **Blooket:** savollarni turli qisqa o‘yin ssenariylariga bog‘lash, mukofot va kolleksiya elementlari, qayta o‘ynashga undovchi o‘yin dinamikasi.
+- **Gimkit:** javoblar orqali o‘yin ichidagi resurs to‘plash, strategik qarorlar, jamoaviy hamkorlik va real vaqtli o‘yin maydoni.
+- **Wordwall:** krossvord, so‘z qidirish, viktorina, moslashtirish, juftlik topish, guruhlash, ketma-ketlik, anagramma, aralash so‘z, tasodifiy g‘ildirak, tasodifiy kartalar, osilgan odam, labirint va chop etiladigan topshiriqlar.
+- **Nearpod:** interaktiv darslar, slayd/PDF/video asosida dars, video ichidagi savollar, so‘rov, hamkorlik doskasi, chizish, moslashtirish va jonli baholash.
+- **Mentimeter / AhaSlides:** jonli so‘rovlar, reyting shkalasi, so‘z buluti, savol-javob, auditoriya fikri va interaktiv taqdimot.
+- **Quizlet:** flesh-kartalar, atama-ta’rif mashqi, yodlash va takrorlash rejimlari.
+- **Socrative:** tezkor diagnostik testlar, chiqish chiptasi, natijalarni ko‘rish va o‘qituvchi hisoboti.
+- **Genially:** interaktiv taqdimot, bosiladigan elementlar, hikoyali topshiriq, kvest va escape-room ssenariylari.
+- **Baamboozle:** jamoalar o‘rtasidagi navbatma-navbat savol-javob va katta ekranda boshqariladigan musobaqa.
+
+### 12.2. BAO funksional ekotizimi
+
+BAO metodlar katalogidan tashqari quyidagi mustaqil mahsulot yo‘nalishlarini qamrab oladi:
+
+1. **Viktorina va baholash:** test, ko‘p javobli savol, to‘g‘ri/noto‘g‘ri, qisqa javob, bo‘sh joyni to‘ldirish, ochiq javob, rasmli savol, audio/video javob, tartiblash, moslashtirish, hotspot va chizish.
+2. **So‘z va boshqotirma o‘yinlari:** krossvord, so‘z qidirish, anagramma, so‘zni aralashtirish, osilgan odam, harf/so‘z topish, shifr va mantiqiy boshqotirma.
+3. **Jonli musobaqalar:** PIN xona, individual/jamoa, tezkor viktorina, Zakovat, turnir, raundlar, buzzer, jamoaviy strategik o‘yin, jonli reyting va bonus raund.
+4. **Interaktiv dars va taqdimot:** slaydlar, PDF/material importi, video ichiga savol joylash, so‘rov, so‘z buluti, savol-javob, hamkorlik doskasi va chizish.
+5. **Mustaqil o‘rganish:** flesh-kartalar, yodlash, takrorlash, shaxsiy mashq, uy vazifasi, ketma-ket kurs va o‘quv progressi.
+6. **Kvest va simulyatsiya:** bosqichma-bosqich topshiriqlar, tarmoqlanuvchi ssenariy, virtual tajriba, rolli vaziyat, escape room va muammoli vaziyatlar.
+7. **O‘qituvchi analitikasi:** savol kesimida natija, mavzu bo‘yicha o‘zlashtirish, xato javoblar, ishtirok, vaqt, sinf/jamoa taqqoslash, eksport qilinadigan hisobot.
+8. **Kontent hamjamiyati:** ochiq materiallar kutubxonasi, qidiruv, toifalar, nusxalash/remix, baholash va muallif profili.
+
+### 12.3. Krossvord — alohida to‘liq modul
+
+Krossvord oddiy quiz turiga birlashtirilmaydi. U mustaqil muharrir va o‘yin mexanizmiga ega bo‘ladi.
+
+**Muallif muharriri:**
+- avtomatik yoki qo‘lda kataklar panjarasini yaratish;
+- so‘zlar va ularga tegishli izoh/savollarni kiritish;
+- gorizontal va vertikal yo‘nalishlarni belgilash;
+- so‘zlar kesishganida umumiy harflarni tekshirish;
+- kataklar o‘lchami, shrift va rangni sozlash;
+- rasm yoki mavzu ko‘rsatmasini qo‘shish;
+- javob kalitini ko‘rish, oldindan ko‘rish, saqlash va chop etish.
+
+**Ishtirokchi rejimi:**
+- katak tanlash va harf kiritish;
+- gorizontal/vertikal savollar orasida yurish;
+- mobil ekranda qulay klaviatura;
+- so‘z yoki harfni tekshirish;
+- metod sozlamasiga qarab xato urinishlar, vaqt, maslahat va ball;
+- yakunlanganda to‘g‘rilik foizi, vaqt va natijani ko‘rsatish.
+
+**Krossvord sinovlari:** kesishuvchi harflar mosligi, takroriy so‘z, noto‘g‘ri panjara, bo‘sh katak, barcha javoblar, mobil kiritish, klaviatura navigatsiyasi, maslahat va ball hisoblash.
+
+### 12.4. Kengaytiriladigan metod arxitekturasi
+
+- Metodlar soni kod ichida 76 bilan cheklanmaydi.
+- Har bir metod manifest/registr orqali ro‘yxatdan o‘tadi: ID, nom, kategoriya, tavsif, muharrir komponenti, ishtirokchi komponenti, tekshirish qoidasi, sozlamalar va testlar.
+- Metodlar umumiy UI, media, timer, ball, saqlash va hisobot servislarini qayta ishlatishi mumkin.
+- O‘xshash metodlar umumiy komponentlardan foydalanadi, lekin o‘ziga xos javob tekshiruvi va o‘yin logikasini saqlaydi.
+- Yangi metod qo‘shilganda katalog, qidiruv, ruxsatlar, saqlash, eksport va testlar bilan avtomatik integratsiya qilinadi.
+- Katalog soni emas, har bir metodning haqiqiy ishlashi va foydalanuvchi qiymati qabul mezoni bo‘ladi.
+
+### 12.5. Manbalar va tekshirish
+
+Rasmiy mahsulot yordam sahifalarida ko‘rilgan yo‘nalishlar:
+- Kahoot funksiyalari: https://support.kahoot.com/hc/en-us/categories/360004516853-Web-platform
+- Kahoot jonli o‘yin sozlamalari: https://support.kahoot.com/hc/en-us/articles/115016055107-Live-game-settings
+- Wayground imkoniyatlari: https://help.wayground.com/support/solutions/articles/158000403991-what-is-wayground-
+- Wayground savol turlari: https://waygroundorg.freshdesk.com/support/solutions/articles/158000411419-question-types-explained
+- Wordwall shablonlari, jumladan Crossword: https://content.wordwall.net/hc/en-us/sections/360005042778-Templates
+- Nearpod interaktiv faoliyatlari: https://nearpod.com/frequently-asked-questions/
+
+Bu manbalar BAO uchun imkoniyatlar xaritasini shakllantirishga xizmat qiladi; funksiyalar BAO’da tayyor deb anglatmaydi.
+
+**Ushbu 12-bo‘lim oldingi 76 ta metod haqidagi cheklangan talqinni yangilaydi: 76 — yakuniy son emas, kengayadigan platformaning boshlang‘ich inventarizatsiyasi xolos.**
