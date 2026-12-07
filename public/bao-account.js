@@ -6,6 +6,8 @@
   function init() {
     let currentUser = null;
     let authMode = "signin";
+    let pendingVerification = false;
+    let pendingDisplayName = "";
     let continueToHost = false;
     const main = document.querySelector("main");
     const header = document.querySelector("header");
@@ -42,7 +44,8 @@
         <form id="baoAuthForm">
           <div id="baoNameField" hidden><label>ISMINGIZ</label><input id="baoDisplayName" maxlength="60" placeholder="Ism va familiya"></div>
           <label>EMAIL</label><input id="baoEmail" type="email" required autocomplete="email" placeholder="example@gmail.com">
-          <label>PAROL</label><input id="baoPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Kamida 8 ta belgi">
+          <div id="baoPasswordField"><label>PAROL</label><input id="baoPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Kamida 8 ta belgi"></div>
+          <div id="baoOtpField" hidden><label>EMAILGA KELGAN 6 XONALI KOD</label><input id="baoOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
           <button class="btn primary full" id="baoAuthSubmit" type="submit">Kirish</button>
         </form>
         <div class="bao-auth-note" id="baoAuthNote" aria-live="polite"></div>
@@ -72,6 +75,10 @@
 
     function showAuth(mode = "signin") {
       authMode = mode;
+      pendingVerification = false;
+      document.querySelector("#baoPasswordField").hidden = false;
+      document.querySelector("#baoPassword").required = true;
+      document.querySelector("#baoOtpField").hidden = true;
       document.querySelector("#baoAuthTitle").textContent = mode === "signup" ? "Yangi akkaunt yarating" : "Akkauntga kirish";
       document.querySelector("#baoAuthDesc").textContent = mode === "signup"
         ? "Email manzilingizni tasdiqlab, BAO platformasida viktorinalar yarating."
@@ -84,6 +91,7 @@
         : "Akkauntingiz yo‘qmi? Ro‘yxatdan o‘ting";
       document.querySelector("#baoAuthNote").textContent = "";
       document.querySelector("#baoResendEmail").hidden = true;
+      document.querySelector("#baoResendEmail").textContent = "Kodni qayta yuborish";
       show("baoAuthScreen");
     }
     async function refreshUser() {
@@ -113,13 +121,13 @@
     function friendlyAuthError(error) {
       const message = error?.message || "";
       if (/email_not_confirmed/i.test(message) || /email not confirmed/i.test(message))
-        return "Emailingiz hali tasdiqlanmagan. Xatdagi havolani bosing yoki tasdiqlash xatini qayta yuboring.";
+        return "Emailingiz hali tasdiqlanmagan. Emailga yuborilgan 6 xonali kodni kiriting.";
       if (/over_email_send_rate_limit|email rate limit|429/i.test(message))
         return "Email yuborish vaqtinchalik cheklangan. Iltimos, biroz kutib, keyin xatni faqat bir marta qayta yuboring.";
       if (/redirect_to|redirect url|not allowed/i.test(message))
-        return "Email havolasi manzili ruxsat etilmagan. Sayt manzilini Supabase Auth URL Configuration bo‘limiga qo‘shish kerak.";
+        return "Email tasdiqlash sozlamasida ruxsat etilgan manzilni tekshiring.";
       if (/already registered|already been registered/i.test(message))
-        return "Bu email bilan akkaunt mavjud. Kirish bo‘limidan foydalaning yoki tasdiqlash xatini qayta yuboring.";
+        return "Bu email bilan akkaunt mavjud. Kirishga urinib ko‘ring yoki tasdiqlash kodini qayta yuboring.";
       return message || "Xatolik yuz berdi. Qayta urinib ko‘ring.";
     }
     function escapeHtml(value) {
@@ -139,7 +147,7 @@
       note.textContent = "Tasdiqlash xati yuborilmoqda…";
       try {
         await BAOAuth.resendConfirmation(email);
-        note.textContent = "Tasdiqlash xati qayta yuborildi. Emailingizning Inbox va Spam papkalarini tekshiring.";
+        note.textContent = "Tasdiqlash kodi qayta yuborildi. Emailingizning Inbox va Spam papkalarini tekshiring.";
       } catch (error) {
         note.textContent = friendlyAuthError(error);
       } finally { button.disabled = false; }
@@ -166,13 +174,32 @@
       note.textContent = "Iltimos, kuting…";
       try {
         const email = document.querySelector("#baoEmail").value.trim();
+        if (pendingVerification) {
+          const token = document.querySelector("#baoOtpCode").value.trim();
+          if (!/^\\d{6}$/.test(token)) throw new Error("6 xonali kodni to‘liq kiriting.");
+          await BAOAuth.verifySignupOtp(email, token);
+          currentUser = await BAOAuth.currentUser();
+          if (!currentUser) throw new Error("Kod tasdiqlandi, ammo akkaunt ma’lumotlari olinmadi. Qayta kiring.");
+          await BAOAuth.saveProfile(currentUser, pendingDisplayName);
+          pendingVerification = false;
+        } else {
         const password = document.querySelector("#baoPassword").value;
         if (authMode === "signup") {
           const displayName = document.querySelector("#baoDisplayName").value.trim();
           if (displayName.length < 2) throw new Error("Ismingizni kiriting.");
           const result = await BAOAuth.signUp(email, password, displayName);
           if (!result.access_token) {
-            note.textContent = "Akkaunt yaratildi. Emailingizga yuborilgan tasdiqlash havolasini bosing. Inbox va Spam papkalarini tekshiring.";
+            pendingVerification = true;
+            pendingDisplayName = displayName;
+            document.querySelector("#baoNameField").hidden = true;
+            document.querySelector("#baoPasswordField").hidden = true;
+            document.querySelector("#baoPassword").required = false;
+            document.querySelector("#baoOtpField").hidden = false;
+            document.querySelector("#baoAuthTitle").textContent = "Emailni tasdiqlash";
+            document.querySelector("#baoAuthDesc").textContent = "Emailingizga yuborilgan 6 xonali kodni kiriting.";
+            document.querySelector("#baoAuthSubmit").textContent = "Kodni tasdiqlash";
+            document.querySelector("#baoOtpCode").focus();
+            note.textContent = "Kod yuborildi. Inbox va Spam papkalarini tekshiring.";
             document.querySelector("#baoResendEmail").hidden = false;
             return;
           }
@@ -182,6 +209,7 @@
           await BAOAuth.signIn(email, password);
           currentUser = await BAOAuth.currentUser();
           if (currentUser) await BAOAuth.saveProfile(currentUser);
+        }
         }
         if (!currentUser) throw new Error("Akkaunt ma’lumotlarini olish imkoni bo‘lmadi.");
         accountButton.textContent = "Kabinet";
