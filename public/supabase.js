@@ -42,12 +42,20 @@
   async function authRequest(path, body) {
     return raw(path, { method: "POST", body: JSON.stringify(body) });
   }
+  const redirectUrl = () => window.location.origin + "/";
   async function signUp(email, password, displayName) {
     const data = await authRequest("/auth/v1/signup", {
-      email, password, data: { display_name: displayName }
+      email, password, data: { display_name: displayName },
+      options: { emailRedirectTo: redirectUrl() }
     });
     if (data?.access_token) saveSession(data);
     return data;
+  }
+  async function resendConfirmation(email) {
+    return authRequest("/auth/v1/resend", {
+      type: "signup", email,
+      options: { emailRedirectTo: redirectUrl() }
+    });
   }
   async function signIn(email, password) {
     const data = await authRequest("/auth/v1/token?grant_type=password", { email, password });
@@ -109,5 +117,5 @@
     }
     return quiz;
   }
-  window.BAOAuth = { signUp, signIn, signOut, currentUser, saveProfile, listQuizzes, saveQuiz };
+  window.BAOAuth = { signUp, signIn, signOut, currentUser, saveProfile, listQuizzes, saveQuiz, resendConfirmation };
 })();
