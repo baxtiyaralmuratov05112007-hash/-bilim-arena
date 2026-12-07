@@ -20,7 +20,7 @@ function renderEditor(){
  card.querySelector(".q-points").onchange=e=>questions[i].points=Math.max(100,Math.min(5000,+e.target.value||1000));
  });
 }
-$("#hostMode").onclick=()=>{role="host";renderEditor();show("hostSetup")};
+$("#hostMode").onclick=()=>{role="host";show("hostSetup");$("#laborMarketQuestions").click()};
 $("#playerMode").onclick=()=>{role="player";show("playerJoin")};
 $$("[data-back]").forEach(b=>b.onclick=()=>show(b.dataset.back));
 $("#addQuestion").onclick=()=>{questions.push({text:"",options:["","","",""],correct:0,time:20,points:1000});renderEditor()};
