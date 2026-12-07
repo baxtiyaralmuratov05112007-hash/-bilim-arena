@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metod ish maydoni — BAO</title><link rel="stylesheet" href="/activity.css"></head>
+<body>
+<header><a href="/methods.html" class="brand"><b>BAO</b><span>Bilim Arena Online</span></a><div class="actions"><span id="saveState">Saqlanmagan</span><button id="previewBtn">Sinab ko‘rish</button><button id="saveBtn" class="primary">Saqlash</button><button id="exportBtn">Eksport</button><label class="import">Import<input id="importFile" type="file" accept="application/json"></label></div></header>
+<main>
+<div class="crumb"><a href="/methods.html">← Metodlar kutubxonasi</a><span id="engineLabel"></span></div>
+<section class="intro"><div><small>BAO · METOD MUHARRIRI</small><h1 id="methodTitle">Metod</h1><p id="methodDescription">Metod uchun materiallarni tayyorlang.</p></div><label class="title-field">Mashg‘ulot nomi<input id="activityTitle" maxlength="100" placeholder="Mashg‘ulot nomi"></label></section>
+<div class="workspace">
+<section class="builder">
+<div class="section-head"><div><small>1-QADAM</small><h2 id="builderHeading">Topshiriqlarni tayyorlash</h2></div><button id="addItem" class="primary">＋ Qo‘shish</button></div>
+<div id="settings" class="settings"></div>
+<div id="items" class="items"></div>
+<div class="bottom-actions"><button id="addItemBottom">＋ Yana qo‘shish</button><button id="resetBtn" class="danger">Tozalash</button></div>
+</section>
+<aside class="side">
+<div class="section-head"><div><small>2-QADAM</small><h2>Umumiy sozlamalar</h2></div></div>
+<label>Ta’lim bosqichi<select id="level"><option value="all">Maktab va universitet</option><option value="school">Maktab</option><option value="university">Universitet</option></select></label>
+<label>Qiyinlik<select id="difficulty"><option value="easy">Oson</option><option value="medium" selected>O‘rta</option><option value="hard">Murakkab</option></select></label>
+<label>Vaqt chegarasi (soniya)<input id="duration" type="number" min="0" max="3600" value="30"></label>
+<label>Ball qiymati<input id="points" type="number" min="0" max="100000" value="100"></label>
+<label class="check"><input id="shuffle" type="checkbox"> Topshiriqlarni aralashtirish</label>
+<label class="check"><input id="showResults" type="checkbox" checked> Natijani ko‘rsatish</label>
+<div class="tip"><b>Maslahat</b><p id="tipText">Topshiriqlarni aniq va tushunarli yozing. Sinab ko‘rish orqali tekshiring.</p></div>
+</aside>
+</div>
+</main>
+<div id="preview" class="modal hidden"><div class="preview-box"><div class="preview-head"><div><small>ISHTIROKCHI KO‘RINISHI</small><h2 id="previewTitle"></h2></div><button id="closePreview">✕</button></div><div id="previewBody"></div></div></div>
+<div id="toast" role="status"></div><script src="/activity.js"></script></body></html>
