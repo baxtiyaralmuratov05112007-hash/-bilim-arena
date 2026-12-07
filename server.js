@@ -8,13 +8,21 @@ app.use(express.static("public"));
 const rooms = new Map();
 const TEAM_NAMES = ["1-jamoa", "2-jamoa", "3-jamoa"];
 function code(){ return Math.floor(100000 + Math.random()*900000).toString(); }
-function publicState(room){
- return {code:room.code,status:room.status,teams:room.teams,questionIndex:room.questionIndex,total:room.questions.length,
- question:room.status==="question"||room.status==="reveal"?room.questions[room.questionIndex]:null,
- remainingMs:room.deadline?Math.max(0,room.deadline-Date.now()):0,
- scores:room.teams.map(t=>({id:t.id,name:t.name,score:t.score,answered:t.answered}))};
+function publicState(room, isHost=false){
+ const q=(room.status==="question"||room.status==="reveal")?room.questions[room.questionIndex]:null;
+ const question=q?{text:q.text,options:q.options,time:q.time,points:q.points}:null;
+ if(question&&isHost) question.correct=q.correct;
+ if(question&&room.status==="reveal") question.correct=q.correct;
+ const teams=room.teams.map(t=>({id:t.id,name:t.name,score:t.score,answered:t.answered,
+   ...(room.status==="reveal"?{answer:t.answer}: {})}));
+ return {code:room.code,status:room.status,teams,questionIndex:room.questionIndex,total:room.questions.length,
+ question,remainingMs:room.deadline?Math.max(0,room.deadline-Date.now()):0,
+ scores:teams.map(t=>({id:t.id,name:t.name,score:t.score,answered:t.answered}))};
 }
-function broadcast(room){io.to(room.code).emit("state",publicState(room));}
+function broadcast(room){
+ io.to(room.code).emit("state",publicState(room,false));
+ io.to(room.host).emit("hostState",publicState(room,true));
+}
 function safeQuestion(q){return {text:q.text,options:q.options,time:q.time||20,points:q.points||1000,correct:q.correct};}
 io.on("connection",socket=>{
  socket.on("createRoom",({questions},cb)=>{
@@ -32,7 +40,7 @@ io.on("connection",socket=>{
   if(team.player&&team.player!==socket.id){const old=io.sockets.sockets.get(team.player);if(old&&old.connected)return cb({ok:false,error:"Bu jamoaga telefon allaqachon ulangan."});}
   team.player=socket.id;if(teamName&&teamName.trim())team.name=teamName.trim().slice(0,24);
   socket.join(room.code);socket.data.roomCode=room.code;socket.data.role="player";socket.data.teamId=team.id;
-  cb({ok:true,teamId:team.id,teamName:team.name,state:publicState(room)});broadcast(room);
+  cb({ok:true,teamId:team.id,teamName:team.name,state:publicState(room,false)});broadcast(room);
  });
  socket.on("startQuestion",(_,cb)=>{
   const room=rooms.get(socket.data.roomCode);if(!room||room.host!==socket.id)return;
