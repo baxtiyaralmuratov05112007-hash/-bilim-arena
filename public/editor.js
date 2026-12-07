@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const initialParams=new URLSearchParams(window.location.search);\nlet doc={name:initialParams.get("title")||"Yangi metod",pages:[{id:1,title:"1-sahifa",bg:"#111a2d",elements:[]}]},pageIndex=0,selected=null,nextId=1;
+const initialParams=new URLSearchParams(window.location.search);
+let doc={name:initialParams.get("title")||"Yangi metod",pages:[{id:1,title:"1-sahifa",bg:"#111a2d",elements:[]}]},pageIndex=0,selected=null,nextId=1;
 const types={heading:{label:"Sarlavha",text:"Yangi sarlavha",w:340,h:65,size:34,bold:true},text:{label:"Matn",text:"Matnni shu yerda yozing",w:300,h:70,size:18},question:{label:"Savol",text:"Savol matnini kiriting",w:420,h:100,size:20,bold:true},options:{label:"Javoblar",text:"A. Birinchi javob\nB. Ikkinchi javob\nC. Uchinchi javob\nD. To‘rtinchi javob",w:340,h:150,size:16},image:{label:"Rasm",text:"Rasm URL manzilini kiriting",w:240,h:140,size:14},timer:{label:"Taymer",text:"00:30",w:130,h:55,size:28,bold:true},score:{label:"Ball",text:"1000 BALL",w:160,h:55,size:24,bold:true},button:{label:"Tugma",text:"Boshlash",w:160,h:48,size:16,bold:true}};
 const page=()=>doc.pages[pageIndex];
 function toast(t){let el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
